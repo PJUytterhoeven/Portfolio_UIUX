@@ -1,0 +1,220 @@
+/* Design tokens · site 2 (klimmuur)
+   Dit is de enige plek met kleurcodes, px- en rem-waarden. site.css en de templates gebruiken alleen var(--...).
+   Eén uitzondering: breedtes in @media-regels. CSS laat daar geen variabelen toe; ze staan onderaan als commentaar
+   en worden in site.css letterlijk overgenomen. */
+
+:root {
+  /* ---------- Kleur: basis ---------- */
+  --color-bg: #f4f5f2;                 /* de muur: achtergrond van de pagina */
+  --color-surface: #ffffff;            /* kaartjes, labels, screenshots */
+  --color-surface-muted: #e6e9e4;      /* taalknop, rustige vlakken */
+  --color-text: #1a1f24;               /* tekst, randen die opvallen, donkere band */
+  --color-text-muted: #4b545c;         /* bijtekst: periodes, context, labels */
+  --color-border: #d3d8d1;             /* rustige randen en scheidingslijnen */
+  --color-border-strong: var(--color-text);
+
+  /* Donkere band (Contact en footer) */
+  --color-bg-inverse: var(--color-text);
+  --color-text-inverse: var(--color-bg);
+  --color-text-inverse-muted: #b9c0c6;
+  --color-border-inverse: #39414a;
+
+  /* Routekleuren: elk project heeft er één, zoals de circuits in een boulderhal */
+  --color-route-1: #f2c230;            /* geel */
+  --color-route-2: #2e9e5b;            /* groen */
+  --color-route-3: #2f6fd6;            /* blauw */
+  --color-route-4: #d93e73;            /* roze */
+  --color-route-5: #ee7b30;            /* oranje */
+  --color-route-6: #7a4fc9;            /* paars */
+
+  /* Acties en statussen */
+  --color-action: var(--color-route-1);          /* de starttape-knop */
+  --color-action-hover: #e3ae12;
+  --color-action-active: #c99a0e;
+  --color-action-text: var(--color-text);
+  --color-disabled-bg: var(--color-surface-muted);
+  --color-disabled-text: #6b737a;
+  --color-error: #b3261e;
+  --color-error-surface: #fdecea;
+  --color-focus: var(--color-text);
+  --color-focus-inverse: var(--color-route-1);   /* focus op de donkere band */
+  --color-overlay: rgba(26, 31, 36, .97);         /* achter een screenshot op volle grootte */
+  --color-overlay-border: rgba(244, 245, 242, .55);
+  --color-hole-shadow: rgba(26, 31, 36, .35);     /* het gaatje in een routekaartje */
+
+  /* De rots en wat erop hangt */
+  --color-rock: #dfe3dc;
+  --color-rock-light: #eceee9;
+  --color-rock-shade: #c9cec6;
+  --color-bolt: var(--color-surface);
+  --color-volume-wood-light: #e2cfa8;
+  --color-volume-wood-dark: #c7ae82;
+  --color-volume-grey-light: #8e979e;
+  --color-volume-grey-dark: #6c757c;
+
+  /* ---------- Typografie ---------- */
+  --font-family: "Bricolage Grotesque", system-ui, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+
+  --font-size-xs: .875rem;
+  --font-size-s: .9375rem;
+  --font-size-base: 1rem;
+  --font-size-body: 1.0625rem;
+  --font-size-m: 1.125rem;
+  --font-size-l: 1.1875rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.375rem;
+  --font-size-3xl: 1.5rem;
+  --font-size-4xl: 1.75rem;
+  --font-size-brand-mobile: clamp(.875rem, 4.3vw, 1.25rem);
+  --font-size-name: clamp(2.5rem, 12vw, 7.5rem);
+  --font-size-name-desktop: min(6.2vw, 14vh, 7.5rem);
+  --font-size-name-tablet: min(7.5vw, 13vh, 6rem);
+  --font-size-section: clamp(2.5rem, 6vw, 4.5rem);
+  --font-size-section-compact: clamp(2rem, 4vw, 3rem);
+  --font-size-project-title: clamp(2.5rem, 6.5vw, 6rem);
+  --font-size-project-title-mobile: clamp(2.25rem, 10.5vw, 3.5rem);
+  --font-size-card-title: clamp(1.5rem, 2.4vw, 2rem);
+  --font-size-next-title: clamp(1.75rem, 4vw, 2.75rem);
+  --font-size-contact-link: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --font-size-404: clamp(5rem, 20vw, 12rem);
+  /* Tekst in de rots (SVG-eenheden, schalen mee met de tekening) */
+  --font-size-route-number: 22px;
+  --font-size-route-label: 23px;
+
+  --line-height-display: .9;
+  --line-height-tight: 1;
+  --line-height-heading: 1.05;
+  --line-height-snug: 1.25;
+  --line-height-subtitle: 1.3;
+  --line-height-text: 1.55;
+  --line-height-body: 1.6;
+
+  --tracking-display: -.045em;
+  --tracking-title: -.04em;
+  --tracking-tight: -.03em;
+  --tracking-heading: -.02em;
+  --tracking-snug: -.01em;
+
+  /* ---------- Spacing ---------- */
+  --space-4xs: .125rem;
+  --space-3xs: .25rem;
+  --space-2xs: .375rem;
+  --space-xs: .5rem;
+  --space-sm: .75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 7rem;
+  --space-page: clamp(1rem, 5vw, 5rem);           /* marge links en rechts van de pagina */
+
+  /* ---------- Maten ---------- */
+  --size-header: 5rem;                 /* de intro vult het scherm min deze hoogte */
+  --size-header-mobile: 7.25rem;
+  --size-target: 44px;                 /* minimale klikzone */
+  --size-button: 52px;                 /* hoogte van de starttape-knop */
+  --size-hidden: 1px;                  /* tekst enkel voor schermlezers */
+  --size-target-compact: 36px;         /* taalknop: smaller in de hoogte, maar breed genoeg */
+  --size-target-narrow: 40px;
+  --size-measure: 38rem;               /* maximale breedte van een tekstregel */
+  --size-measure-wide: 42rem;
+  --size-chips-max: 40rem;
+  --size-content: 72rem;               /* projectpagina */
+  --size-content-narrow: 64rem;        /* kaartje "volgende route" */
+  --size-intro-min: 32rem;
+  --size-hero-max: 52rem;
+  --size-hero-min: 30rem;
+  --size-topo-mobile: 18rem;
+  --size-topo-intro-mobile: min(26rem, 128vw);
+  --size-portrait: 17rem;
+  --size-portrait-tablet: 13rem;
+  --size-portrait-mobile: 14rem;
+  --size-skill-label: 12rem;
+  --size-role-column: 15rem;
+  --size-contact-column: 14rem;
+  --size-phone-shot: 20rem;
+  --size-phone-shot-desktop: 21rem;
+  --size-card-top: 4.25rem;
+  --size-card-number: 2.6rem;
+  --size-card-hole: 1.1rem;
+  --size-badge: 3.5rem;
+  --size-next-strip: 7rem;
+  --size-next-strip-mobile: 4.5rem;
+  --size-chip-dot: .6rem;
+  --size-rope-indent: 2.25rem;
+  --size-rope-line: 4px;
+  --size-rope-bolt: .9rem;
+  --size-beta-indent: 3.5rem;
+  --size-beta-indent-mobile: 2.75rem;
+  --size-beta-line: 6px;
+  --size-beta-bolt: 1.5rem;
+  --size-lightbox-chrome: 8rem;        /* ruimte boven en onder de screenshot op volle grootte */
+  --size-spinner: 2.5rem;
+
+  /* ---------- Randen, hoeken, schaduw ---------- */
+  --border-thin: 1px;
+  --border: 2px;
+  --border-thick: 3px;
+  --border-heavy: 4px;
+  --border-route: 6px;
+
+  --radius-s: 4px;
+  --radius-m: 10px;
+  --radius-l: 12px;
+  --radius-phone: 28px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  --shadow-offset: 6px;                /* schaduw in de routekleur onder een screenshot */
+  --shadow-offset-hover: 9px;
+  --shadow-offset-mobile: 4px;
+
+  --underline-thickness: 2px;
+  --underline-offset: 4px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --tape-notch: 7px;                   /* de kartels aan de uiteinden van de starttape */
+
+  /* ---------- De rots (SVG-lijndiktes) ---------- */
+  --stroke-ridge: 1.5;
+  --stroke-detail: 2;
+  --stroke-bolt: 2.5;
+  --stroke-outline: 3;
+  --stroke-anchor: 3.5;
+  --stroke-start-tag: 5;
+  --stroke-route: 6;
+  --stroke-route-hover: 8;
+  --stroke-label-halo: 7px;
+  --stroke-route-halo: 13;
+  --stroke-hit: 64;                    /* onzichtbare klikbaan langs een route */
+  --stroke-hit-mobile: 82;
+
+  --opacity-hole: .16;
+  --opacity-ridge: .35;
+  --opacity-detail: .55;
+  --opacity-volume-bolt: .6;
+  --opacity-route-faded: .28;          /* andere routes terwijl je er één aanwijst */
+  --opacity-route-dimmed: .22;         /* andere routes op een projectpagina */
+
+  /* ---------- Beweging ---------- */
+  --duration-fast: .15s;
+  --duration-base: .2s;
+  --duration-appear: .3s;
+  --duration-draw: .9s;
+  --duration-spin: .8s;
+  --delay-route-step: .12s;
+  --delay-gear: .6s;
+  --ease-draw: cubic-bezier(.55, 0, .3, 1);
+
+  /* ---------- Breekpunten (alleen ter info: @media kan geen variabelen lezen) ----------
+     gsm      max-width: 44rem
+     header   max-width: 48rem (header in twee rijen)
+     tablet   max-width: 64rem
+     breed    min-width: 60rem (gsm-screenshot naast de tekst)
+     laag     max-height: 760px (laptopscherm met weinig hoogte) */
+}
