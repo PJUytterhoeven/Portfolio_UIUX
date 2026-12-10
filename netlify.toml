@@ -1,0 +1,15 @@
+# Netlify bouwt een statische versie van de Laravel-site en publiceert die.
+# De instellingen hier gaan voor op wat in de Netlify-UI staat.
+[build]
+  base = "Portfolio_Site2"
+  command = "composer install --no-dev --no-interaction --prefer-dist && cp .env.example .env && php artisan key:generate --force && php artisan portfolio:export"
+  publish = "dist"
+
+[build.environment]
+  PHP_VERSION = "8.3"
+
+# Een pagina die niet bestaat onder /en/ krijgt de Engelse 404. De rest krijgt 404.html.
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404
